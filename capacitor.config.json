@@ -1,0 +1,7 @@
+{
+  "appId": "com.quynhnguyen.dropcatch",
+  "appName": "Drop Catch",
+  "webDir": "www",
+  "backgroundColor": "#bfe9ff",
+  "android": { "allowMixedContent": false }
+}
