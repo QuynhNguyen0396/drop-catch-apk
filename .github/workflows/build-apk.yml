@@ -13,7 +13,16 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - run: npm install
       - run: npm run android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - name: Build APK (retries if the download server rate-limits)
+        run: |
+          cd android
+          chmod +x gradlew
+          for i in 1 2 3 4; do
+            ./gradlew assembleDebug --no-daemon && exit 0
+            echo "Attempt $i failed, waiting before retry..."
+            sleep $((i * 60))
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: drop-catch-apk
